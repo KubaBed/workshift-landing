@@ -48,7 +48,7 @@ Skoro już wiemy, czym jest agent, dwa pozostałe modne hasła zaczynają mieć 
 
 Bo pojęcia mają realne konsekwencje cenowe i wdrożeniowe.
 
-Dostawca, który Ci sprzedaje "agenta AI" w cenie agenta, a w środku jest sztywny workflow z dwoma IF-ami i jednym wywołaniem GPT-4 - sprzedaje Ci automatyzację po stawce premium. Z drugiej strony - prawdziwy agent z autonomią to dużo większe ryzyko operacyjne i bezpieczeństwa. Trzeba mu jasno wyznaczyć granice, dać narzędzia tylko tam, gdzie trzeba i pilnować, żeby misja nie wymknęła się spod kontroli.
+Dostawca, który Ci sprzedaje "agenta AI" w cenie agenta, a w środku jest sztywny workflow z dwoma IF-ami i jednym wywołaniem GPT-4 - sprzedaje Ci automatyzację po stawce premium. Z drugiej strony - prawdziwy agent z autonomią to dużo większe ryzyko operacyjne i bezpieczeństwa. Trzeba mu jasno wyznaczyć granice, dać narzędzia tylko tam, gdzie trzeba i pilnować, żeby misja nie wymknęła się spod kontroli. Tak budujemy [agentów AI do obsługi klienta](/uslugi/agenty): działają na danych firmy, trzymają się jej procedur, a sprawy, na które nie znają odpowiedzi, przekazują zespołowi.
 
 Agenci AI są ekscytujący właśnie dlatego, że są nieprzewidywalni. I to samo, co jest ich największą siłą, jest ich największym ryzykiem.
     

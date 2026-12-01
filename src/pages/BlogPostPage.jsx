@@ -349,9 +349,11 @@ function renderContent(raw) {
 function inline(text) {
   return text
     // Links first - so **bold** inside link text still works after this pass
-    .replace(
-      /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+    // Internal links (/..., #...) stay in the same tab; external ones open a new tab
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) =>
+      /^[/#]/.test(href)
+        ? `<a href="${href}">${label}</a>`
+        : `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`,
     )
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')

@@ -54,7 +54,7 @@ Najlepiej sprawdza się w firmach, które żyją w Gmailu i Dokumentach Google. 
 
 **Cena:** 20 USD za osobę miesięcznie przy płatności rocznej, 25 USD przy miesięcznej. Minimum to dwie osoby. Dla osób, które pracują z AI najwięcej, jest licencja Premium za 100 USD przy płatności rocznej (125 USD przy miesięcznej) z pięciokrotnie większym limitem.
 
-Najlepiej sprawdza się jako uniwersalny asystent: pisanie, analiza plików, praca na danych w arkuszach, wspólne Projekty zespołu. To najbardziej znane narzędzie, więc wiele osób w zespole zna je z prywatnego konta.
+Najlepiej sprawdza się jako uniwersalny asystent: pisanie, analiza plików, praca na danych w arkuszach, wspólne Projekty zespołu. Do pierwszych zadań przydadzą się [gotowe prompty po polsku do ChatGPT](/prompty) z naszej bazy. ChatGPT to najbardziej znane narzędzie, więc wiele osób w zespole zna je z prywatnego konta.
 
 **Na co uważać:** właśnie te prywatne konta. W planie Business OpenAI domyślnie nie trenuje modeli na danych firmy. Na prywatnym koncie o tym decyduje ustawienie, które wybrał sam pracownik. Jeśli zespół korzysta z ChatGPT prywatnie, plan firmowy zabezpiecza dane firmy, zanim coś wycieknie.
 
@@ -80,12 +80,10 @@ Nie każdy w zespole potrzebuje tego samego. W ChatGPT Business i Claude Team mo
 
 Kupowanie licencji dla wszystkich na rok z góry to najdroższy sposób na sprawdzenie, czy AI pomoże Twojej firmie. Proponujemy tańszą kolejność:
 
-1. **Wybierz dwa albo trzy konkretne zadania**, które zajmują zespołowi najwięcej czasu: odpowiadanie na powtarzalne maile, przygotowanie ofert, streszczanie umów, raport tygodniowy.
+1. **Wybierz dwa albo trzy konkretne zadania**, które zajmują zespołowi najwięcej czasu: odpowiadanie na powtarzalne maile, przygotowanie ofert, streszczanie umów, raport tygodniowy. Jeśli nie wiesz, które wybrać, w 4 minuty podpowie Ci to nasz [bezpłatny mikro-audyt AI](/audyt-ai).
 2. **Daj dostęp 3-5 osobom** z płatnością miesięczną, nie roczną. Jeśli wybór okaże się zły, stracisz jeden miesiąc.
-3. **Zmierz czas** przed pilotażem i po nim. Na przykład: ile trwało przygotowanie oferty w zeszłym miesiącu, a ile trwa w czasie pilotażu? Bez tej liczby po 30 dniach zostanie Ci tylko wrażenie, że AI pomaga.
+3. **Zmierz czas** przed pilotażem i po nim. Na przykład: ile trwało przygotowanie oferty w zeszłym miesiącu, a ile trwa w czasie pilotażu? Bez tej liczby po 30 dniach zostanie Ci tylko wrażenie, że AI pomaga. Ile czasu Twój zespół traci na powtarzalnych zadaniach, policzysz w naszym [kalkulatorze strat](/kalkulator).
 4. **Dopiero potem kup licencje** dla reszty zespołu, przy płatności rocznej i z rabatem.
-
-Ile czasu Twój zespół traci na powtarzalnych zadaniach, policzysz w naszym [kalkulatorze strat](/kalkulator).
 
 ### Najczęstsze pytania
 
