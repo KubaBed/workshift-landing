@@ -24,7 +24,7 @@ Dzisiaj? Odpalasz tutorial na YouTube, dowiadujesz się, jak oczyścić, zagrunt
 
 ### Demokratyzacja budowania
 
-MŚP często nie potrzebuje "startupu za miliard" ani perfekcyjnego kodu. Potrzebuje po prostu taniego sprawdzenia hipotezy, MVP albo prostej automatyzacji.
+MŚP często nie potrzebuje "startupu za miliard" ani perfekcyjnego kodu. Potrzebuje po prostu taniego sprawdzenia hipotezy, MVP albo [prostej automatyzacji](/uslugi/automatyzacja).
 
 Co więcej, kiedy taka firma przy kolejnym, "większym remoncie" zaprosi do współpracy profesjonalistę, jej właściciel nie jest już całkowitym laikiem. Dzięki samodzielnej pracy z AI zdobył doświadczenie, lepsze rozumienie procesów i staje się partnerem do dyskusji. 
 

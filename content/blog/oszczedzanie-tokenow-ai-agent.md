@@ -13,6 +13,8 @@ Jeszcze rok temu AI było tanie. Darmowe limity starczały na cały dzień pracy
 
 Modele robią coraz więcej samodzielnie - czytają cały kod, przeszukują logi, pamiętają długie rozmowy. Wszystko to kosztuje. Limity się kurczą, ceny API rosną, a rachunek na koniec miesiąca robi się odczuwalny. Wiemy, o co toczy się gra, bo sami w nią gramy - u nas w Workshift token to dziś pozycja budżetowa, nie ciekawostka.
 
+Jeśli agent to dla Ciebie nowe słowo, zacznij od wpisu o tym, [czym jest agent AI](/blog/o-co-chodzi-z-tymi-agentami).
+
 ### Koniec fazy freemium
 
 Dopóki AI było tanie, nikt nie musiał myśleć o efektywności. Agent mógł napisać 200 linijek tam, gdzie wystarczyłoby 20. Mógł wkleić Ci do kontekstu cały plik logów zamiast jednej istotnej linijki. Mógł opowiedzieć historię zamiast dać odpowiedź. Nikogo to nie bolało, bo nikt tego nie liczył.
@@ -38,6 +40,8 @@ Jedno zastrzeżenie, o którym warto wiedzieć przed wdrożeniem: **tryb proxy p
 [Caveman](https://github.com/JuliusBrussee/caveman) celuje w gadatliwość samego modelu - te wszystkie wstępy, dygresje i uprzejmości, które nic nie wnoszą do odpowiedzi. Instaluje się jako skill w agencie i zmienia styl komunikacji na skondensowany: bez zdań w stylu "Chętnie Ci w tym pomogę", za to z pełną techniczną dokładnością - kod, komendy i komunikaty błędów zostają nietknięte co do znaku.
 
 Na 10 testowych promptach dało to średnio **65% redukcji tokenów odpowiedzi** (zakres 22-87%). Przykład: wyjaśnienie buga z re-renderem w React spadło z 1180 do 159 tokenów - **87% oszczędności**. Jest tu jednak uczciwe zastrzeżenie z dokumentacji: *Caveman zmniejsza tylko tokeny wyjściowe. Tokeny wejściowe i rozumowania zostają nietknięte, a sam skill dokłada ~1-1,5k tokenów wejściowych na turę.* To narzędzie do gadatliwości, nie do wszystkiego - ale tam, gdzie boli najbardziej (długie wyjaśnienia, częste interakcje), robi realną różnicę.
+
+Długość odpowiedzi zależy też od samego promptu: im konkretniej opiszesz zadanie, tym mniej model dopowiada od siebie. Przykłady znajdziesz w naszej [bazie gotowych promptów po polsku](/prompty).
 
 ### Bonus: second brain, żeby agent nie zaczynał każdej rozmowy od zera
 

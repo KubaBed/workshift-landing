@@ -28,7 +28,7 @@ Tylko tyle i aż tyle.
 
 Przyznam, że to jest dokładnie ten rodzaj AI, który lubię najbardziej - do bólu pragmatyczny, rozwiązujący konkretny problem, no i darmowy :).
 
-Zero zabawy w ręczne ustawianie brand booka. Zero pisania doktoratów z promptowania. Czy to wypluje od razu dzieło sztuki? Nie. Wiadomo, że do większej kampanii i tak będziesz potrzebować doświadczonego oka artysty-grafika. AI rzadko robi od razu wszystko idealnie.
+Zero zabawy w ręczne ustawianie brand booka. Zero pisania doktoratów z promptowania. Czy to wypluje od razu dzieło sztuki? Nie. Wiadomo, że do większej kampanii i tak będziesz potrzebować doświadczonego oka artysty-grafika. Przy większej kampanii robimy [kreacje reklamowe AI](/uslugi/kreacje): serie wariantów, które trzymają się stylu marki w każdym formacie. AI rzadko robi od razu wszystko idealnie.
 
 Ale jako mocny punkt wyjścia, który sprawdzi się w codziennej komunikacji? Sprawdza się genialnie. Technologia schodzi tu na dalszy plan, a my po prostu odzyskujemy czas.
     

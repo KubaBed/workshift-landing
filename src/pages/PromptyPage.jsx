@@ -240,6 +240,8 @@ export default function PromptyPage() {
                         <p className="mt-6 text-lg md:text-xl text-muted-dark max-w-2xl mx-auto leading-relaxed">
                             200 polskich promptów i 12 person AI do ChatGPT, Claude i Gemini, w tym 44 autorskie
                             prompty Workshift pod konkretne branże. Znajdź prompt, skopiuj go i wklej do swojego narzędzia.
+                            Jeśli chcesz, żeby z AI na co dzień korzystał cały zespół, prowadzimy też{' '}
+                            <a href="/uslugi/szkolenia" className="underline underline-offset-4 decoration-black/30 hover:decoration-black text-black">szkolenia AI dla firm</a>.
                         </p>
                     </motion.div>
 

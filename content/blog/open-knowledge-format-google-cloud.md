@@ -19,7 +19,7 @@ excerpt: "Google Cloud opublikowało otwartą specyfikację formatu na wiedzę d
 
   ### Co konkretnie Google opublikowało
 
-  OKF to propozycja formatu, w jakim wiedza firmy ma żyć, żeby była zjadliwa dla agentów AI. Trzy rzeczy, które warto wiedzieć od razu:
+  OKF to propozycja formatu, w jakim wiedza firmy ma żyć, żeby była zjadliwa dla [agentów AI](/uslugi/agenty). Trzy rzeczy, które warto wiedzieć od razu:
 
   [image:/images/blog/okf-folder-structure.webp|Przykładowa struktura katalogu OKF: foldery z plikami markdown, YAML frontmatter, konsumpcja przez agenta]
 

@@ -299,6 +299,9 @@ html.lenis body {
 .prose-workshift li {
   @apply text-base leading-[1.7] text-black;
 }
+.prose-workshift a {
+  @apply underline underline-offset-4 decoration-black/30 transition-colors hover:decoration-black;
+}
 
 /* Performance Utilities */
 .will-change-transform {
