@@ -14,6 +14,8 @@ import {
     Bot,
 } from 'lucide-react';
 import { track, EVENTS } from '../lib/analytics';
+import PromptGenerator from '../components/ui/PromptGenerator';
+import { GENERATOR_COPY, GENERATOR_HERO, PROMPT_HOWTO, orphans } from '../data/promptGenerator';
 
 const WHATSAPP_URL =
     'https://wa.me/48796186067?text=' +
@@ -232,21 +234,36 @@ export default function PromptyPage() {
                     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                         <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-black bg-lime px-3 py-1 rounded-full mb-6">
                             <Library size={12} />
-                            Bezpłatna baza promptów
+                            {GENERATOR_HERO.eyebrow}
                         </span>
                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display tracking-tight text-black leading-[1.05] text-balance">
-                            Baza promptów i person AI
+                            {GENERATOR_HERO.title}
                         </h1>
                         <p className="mt-6 text-lg md:text-xl text-muted-dark max-w-2xl mx-auto leading-relaxed">
-                            200 polskich promptów i 12 person AI do ChatGPT, Claude i Gemini, w tym 44 autorskie
-                            prompty Workshift pod konkretne branże. Znajdź prompt, skopiuj go i wklej do swojego narzędzia.
+                            {orphans(GENERATOR_HERO.lead)}{' '}
                             Jeśli chcesz, żeby z AI na co dzień korzystał cały zespół, prowadzimy też{' '}
                             <a href="/uslugi/szkolenia" className="underline underline-offset-4 decoration-black/30 hover:decoration-black text-black">szkolenia AI dla firm</a>.
                         </p>
                     </motion.div>
+                </div>
+            </section>
+
+            {/* ============ GENERATOR ============ */}
+            <section id="generator" className="relative z-10 px-4 pb-16 md:pb-24 max-w-6xl mx-auto scroll-mt-24">
+                <div className="text-center max-w-2xl mx-auto mb-10">
+                    <h2 className="font-display text-3xl md:text-4xl text-black mb-3">{GENERATOR_COPY.heading}</h2>
+                    <p className="text-muted-dark leading-relaxed">{orphans(GENERATOR_COPY.lead)}</p>
+                </div>
+                <PromptGenerator />
+            </section>
+
+            {/* ============ BAZA: nagłówek + zakładki ============ */}
+            <section id="baza" className="relative z-10 px-4 pb-4 scroll-mt-24">
+                <div className="max-w-5xl mx-auto text-center">
+                    <h2 className="font-display text-3xl md:text-4xl text-black">{GENERATOR_COPY.libraryHeading}</h2>
 
                     {/* Tabs */}
-                    <div className="mt-10 inline-flex items-center gap-1 p-1 rounded-full bg-black/5 border border-black/10">
+                    <div className="mt-8 inline-flex items-center gap-1 p-1 rounded-full bg-black/5 border border-black/10">
                         <TabButton active={tab === 'prompty'} onClick={() => switchTab('prompty')} icon={Sparkles}>
                             Prompty
                         </TabButton>
@@ -369,6 +386,9 @@ export default function PromptyPage() {
                     <PersonasTab personas={personas} onOpen={openPersona} onCopy={copyPersona} />
                 )}
             </section>
+
+            {/* Jak napisać dobry prompt */}
+            <PromptHowTo />
 
             {/* CTA */}
             <CTA />
@@ -628,6 +648,26 @@ function Attribution() {
             </a>
             . Wybór i tłumaczenie na polski: Workshift.
         </p>
+    );
+}
+
+function PromptHowTo() {
+    return (
+        <section className="relative z-10 px-4 pb-24 max-w-5xl mx-auto">
+            <div className="max-w-2xl mx-auto text-center mb-10">
+                <h2 className="font-display text-3xl md:text-4xl text-black mb-3">{PROMPT_HOWTO.heading}</h2>
+                <p className="text-muted-dark leading-relaxed">{orphans(PROMPT_HOWTO.lead)}</p>
+            </div>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {PROMPT_HOWTO.steps.map((s, i) => (
+                    <li key={s.title} className="p-5 rounded-2xl bg-sage border border-black/10">
+                        <span className="font-mono text-xs text-muted-dark">{String(i + 1).padStart(2, '0')}</span>
+                        <h3 className="mt-2 text-lg text-black">{s.title}</h3>
+                        <p className="mt-2 text-sm text-muted-dark leading-relaxed">{orphans(s.text)}</p>
+                    </li>
+                ))}
+            </ol>
+        </section>
     );
 }
 

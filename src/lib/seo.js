@@ -17,6 +17,8 @@
  * wystarczy zmienić tę jedną stałą.
  */
 
+import { GENERATOR_META } from '../data/promptGenerator.js';
+
 export const SITE_ORIGIN = 'https://www.workshift.pl';
 
 export const DEFAULT_META = {
@@ -75,9 +77,8 @@ export const STATIC_ROUTE_META = {
     type: 'website',
   },
   '/prompty': {
-    title: 'Baza promptów i person AI po polsku | Workshift',
-    description:
-      '200 polskich promptów AI i 12 gotowych person do ChatGPT, Claude i Gemini. Bezpłatna baza z wyszukiwarką, każdy prompt skopiujesz jednym kliknięciem.',
+    title: GENERATOR_META.title,
+    description: GENERATOR_META.description,
     image: DEFAULT_META.image,
     type: 'website',
   },

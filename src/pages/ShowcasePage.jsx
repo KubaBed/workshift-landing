@@ -15,6 +15,7 @@ import { getServiceById } from '@/data/services';
 import { BoardSection, PartDivider, ExtraSections } from '@/components/offer/OfferSections';
 import { SzkicHowItWorks } from '@/components/szkic/SzkicHowItWorks';
 import { SzkicBento } from '@/components/szkic/SzkicBento';
+import PromptGenerator from '@/components/ui/PromptGenerator';
 
 // Przykładowa "Część 1 dla zarządu" (dane neutralne, wymyślone). Schemat: pole `board` oferty.
 const SAMPLE_OFFER_SECTIONS = [
@@ -342,6 +343,10 @@ export default function ShowcasePage() {
             <Input placeholder="Błąd" aria-invalid />
             <Textarea placeholder="Wiadomość" className="sm:col-span-2" rows={4} />
           </div>
+        </Section>
+
+        <Section id="prompt-generator" title="Generator promptów" note="src/components/ui/PromptGenerator.jsx - formularz i prompt na żywo, bez AI. Treści: src/data/promptGenerator.js.">
+          <PromptGenerator />
         </Section>
 
         <Section id="brand" title="Elementy marki" note="Logo, divider, highlighter.">
