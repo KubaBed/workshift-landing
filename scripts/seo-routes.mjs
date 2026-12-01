@@ -36,6 +36,7 @@ const blogPosts = readBlogPosts();
 import { SERVICES } from '../src/data/services.js';
 import { BRANZE, KOSZTY, REKOMENDACJE, RECOVERY_RATE, ZESPOLY } from '../src/data/kalkulator.js';
 import { SECTIONS as AUDYT_SECTIONS, TOTAL_QUESTIONS } from '../src/data/audytQuestions.js';
+import { GENERATOR_COPY, GENERATOR_FIELDS, GENERATOR_HERO, PROMPT_HOWTO } from '../src/data/promptGenerator.js';
 import { DEFAULT_META, STATIC_ROUTE_META, clampDescription, postMeta } from '../src/lib/seo.js';
 import {
   SZKIC_HERO,
@@ -416,14 +417,30 @@ const STATIC_FALLBACK = {
   },
 
   '/prompty': {
-    heading: 'Baza promptów i person AI',
-    lead: '200 polskich promptów i 12 gotowych person do ChatGPT, Claude i Gemini',
+    heading: GENERATOR_HERO.title,
+    lead: GENERATOR_HERO.lead,
     body:
       'Przeszukiwalna baza promptów po polsku, podzielona na kategorie branżowe i funkcyjne, m.in. prawo ' +
       'i kancelarie, e-commerce, marketing, HR, dane i analiza, pisanie i treści. Persony to gotowe system prompty, ' +
       'które wklejasz raz do gema Gemini albo Custom GPT i masz wyspecjalizowanego asystenta zamiast ' +
       'ogólnego czatu. Korzystanie jest bezpłatne, prompty źródłowe są na licencji CC0.',
     sections: [
+      {
+        heading: GENERATOR_COPY.heading,
+        text: GENERATOR_COPY.lead,
+        items: [
+          GENERATOR_FIELDS.task.label,
+          GENERATOR_FIELDS.role.label,
+          GENERATOR_FIELDS.context.label,
+          `${GENERATOR_FIELDS.format.label} ${GENERATOR_FIELDS.format.options.map((o) => o.label).join(', ')}.`,
+          `${GENERATOR_FIELDS.tone.label}: ${GENERATOR_FIELDS.tone.options.map((o) => o.label).join(', ')}.`,
+        ],
+      },
+      {
+        heading: PROMPT_HOWTO.heading,
+        text: PROMPT_HOWTO.lead,
+        items: PROMPT_HOWTO.steps.map((s) => `${s.title}. ${s.text}`),
+      },
       {
         heading: 'Kategorie promptów',
         items: promptCategories.map(

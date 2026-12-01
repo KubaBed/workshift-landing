@@ -41,6 +41,7 @@ export const EVENTS = {
     PERSONA_OPEN: 'persona_open',
     PERSONA_COPY: 'persona_copy',
     LIBRARY_ONLY_PL: 'library_only_pl',
+    GENERATOR_COPY: 'generator_copy',
 };
 
 /**
