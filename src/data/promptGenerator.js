@@ -70,7 +70,7 @@ export const GENERATOR_DEFAULTS = {
     role: '',
     task: '',
     context: '',
-    format: 'email',
+    format: 'lista',
     tone: 'rzeczowy',
     ask: true,
 };
