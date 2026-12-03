@@ -213,8 +213,10 @@ function serviceSections(service) {
   for (const section of service.seoSections ?? []) {
     sections.push({
       heading: section.heading,
-      text: (section.paragraphs ?? []).map(sentence).join(' ') || undefined,
-      items: section.items?.map((item) => `${stripEmoji(item.title)} - ${sentence(item.desc)}`),
+      text: [...(section.paragraphs ?? []), section.pricesNote].filter(Boolean).map(sentence).join(' ') || undefined,
+      items:
+        section.items?.map((item) => `${stripEmoji(item.title)} - ${sentence(item.desc)}`) ??
+        section.prices?.map((p) => `${p.title}: ${[p.price, p.unit].filter(Boolean).join(' ')}. ${sentence(p.desc)}`),
     });
   }
   if (service.faq?.length) {

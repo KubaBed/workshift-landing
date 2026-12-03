@@ -177,6 +177,39 @@ export const SERVICES = [
                     'Wdrożyliśmy workflow: mail przychodzący, automatyczny odczyt faktury przez AI, kategoryzacja kosztu i zapis w systemie. Czas operacji spadł z 2 dni roboczych do 15 minut, a księgowość zamiast przepisywać dane, kontroluje wyjątki. Ten sam wzorzec stosujemy w handlu, usługach i logistyce, zmieniając tylko typ dokumentu.',
                 ],
             },
+            {
+                heading: 'Ile kosztuje automatyzacja AI',
+                eyebrow: 'Ceny',
+                paragraphs: [
+                    'Zaczynamy od jednego procesu. Cenę każdego kroku znasz z\u00A0góry, a\u00A0o\u00A0następnym decydujesz, gdy pierwszy workflow działa na Twoich danych.',
+                ],
+                prices: [
+                    {
+                        title: 'Rozmowa diagnostyczna',
+                        price: 'bezpłatna',
+                        desc: '30 minut online. Wskazujemy 2-3 procesy, które warto zautomatyzować, i\u00A0razem wybieramy pierwszy.',
+                    },
+                    {
+                        title: 'Pilotaż, czyli pierwszy workflow',
+                        price: '4\u00A0900-9\u00A0900\u00A0zł',
+                        unit: 'netto',
+                        desc: 'Automatyzujemy jeden proces od początku do końca, testujemy go na Twoich danych i\u00A0uruchamiamy w\u00A0Twojej firmie. Jeśli po pierwszym tygodniu uznamy razem, że założenia się nie potwierdzają, kończymy na pierwszej fakturze.',
+                    },
+                    {
+                        title: 'Kolejne wdrożenie',
+                        price: '12\u00A0900-29\u00A0900\u00A0zł',
+                        unit: 'netto',
+                        desc: 'Wyceniamy po pilotażu, na podstawie tego, co pokazał pierwszy workflow.',
+                    },
+                    {
+                        title: 'Asysta po uruchomieniu',
+                        price: '1\u00A0900-2\u00A0900\u00A0zł',
+                        unit: 'netto miesięcznie',
+                        desc: 'Co miesiąc masz ustaloną z\u00A0góry liczbę godzin na zmiany w\u00A0działającym workflow. Asysta nie jest obowiązkowa.',
+                    },
+                ],
+                pricesNote: 'Cena zależy od tego, ile systemów trzeba połączyć i\u00A0ile wyjątków ma proces. Konkretną kwotę pilotażu podajemy po rozmowie diagnostycznej. Za subskrypcje narzędzi płacisz osobno. Przy kilku działających automatyzacjach w\u00A0firmie 20-osobowej to zwykle 200-600\u00A0zł miesięcznie.',
+            },
         ],
         faqHeading: 'Pytania o automatyzację AI',
         faq: [
@@ -198,7 +231,7 @@ export const SERVICES = [
             },
             {
                 q: 'Ile kosztuje automatyzacja procesów AI?',
-                a: 'Koszt zależy od liczby i złożoności procesów, dlatego zaczynamy od bezpłatnej rozmowy diagnostycznej, po której dostajesz konkretną wycenę. Utrzymanie kilku działających automatyzacji w firmie 20-osobowej to zwykle 200-600 PLN miesięcznie za subskrypcje narzędzi.',
+                a: 'Pilotaż, czyli pierwszy działający workflow, kosztuje 4\u00A0900-9\u00A0900\u00A0zł netto. Każde kolejne wdrożenie wyceniamy po pilotażu na 12\u00A0900-29\u00A0900\u00A0zł netto. Asysta po uruchomieniu kosztuje 1\u00A0900-2\u00A0900\u00A0zł netto miesięcznie i\u00A0nie jest obowiązkowa. Osobno płacisz za subskrypcje narzędzi. Przy kilku działających automatyzacjach w\u00A0firmie 20-osobowej to zwykle 200-600\u00A0zł miesięcznie. Konkretną kwotę pilotażu podajemy po bezpłatnej rozmowie diagnostycznej.',
             },
             {
                 q: 'Od czego zacząć automatyzację w swojej firmie?',
