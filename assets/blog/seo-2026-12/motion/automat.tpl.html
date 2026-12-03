@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Post 15, automatyzacja procesow. Wzorce z playbooka okladek: licznik (2) i wykres jako bohater (6). Jeden kafelek = jedna godzina. -->
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height={{H}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+{{BASE}}
+      .num, .caps, .grid { flex-shrink: 0; }
+      .num { font-weight: 800; font-size: {{NUM}}px; line-height: 0.86; letter-spacing: -0.055em; margin-top: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .caps { position: relative; height: calc({{CAP}}px * 1.4); margin: 30px 0 34px; }
+      .cap { position: absolute; left: 0; top: 0; font-size: 41px; line-height: 1.3; letter-spacing: -0.015em; white-space: nowrap; }
+      .grid { display: grid; gap: {{GAP}}px; margin-bottom: auto; justify-content: start; }
+      .reel .grid { grid-template-columns: repeat(5, 1fr); }
+      .square .grid { grid-template-columns: repeat(5, 1fr); }
+      .t { display: block; height: {{TILE}}px; background: var(--ink); border-radius: 10px; }
+      .grid { justify-content: stretch; }
+      .qh { margin-top: auto; color: #fff; font-weight: 700; font-size: {{Q}}px; line-height: 1.04; letter-spacing: -0.04em; }
+      .ql { margin: 56px 0 auto; display: flex; flex-direction: column; gap: 22px; }
+      .qq { color: #fff; font-weight: 600; font-size: {{QS}}px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+      .qq b { color: var(--lime); font-weight: 700; display: inline-block; width: 76px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="{{FMT}}" data-composition-id="automat-{{FMT}}" data-start="0" data-duration="8.8" data-fps="30" data-width="1080" data-height="{{H}}">
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="bg" style="background:var(--sage)"></div>
+        <div class="safe">
+          <div class="label">PRZYKŁADOWY PROCES</div>
+          <div class="num"><span id="n">25</span>&nbsp;h</div>
+          <div class="caps" data-layout-allow-overlap>
+            <div id="ca" class="cap">300 razy w&nbsp;miesiącu po 5&nbsp;minut</div>
+            <div id="cb" class="cap" style="opacity:0">ręcznej pracy, gdy automatyzacja przejmie 80%</div>
+          </div>
+          <div class="grid"><i class="t" id="t0"></i><i class="t" id="t1"></i><i class="t" id="t2"></i><i class="t" id="t3"></i><i class="t" id="t4"></i><i class="t" id="t5"></i><i class="t" id="t6"></i><i class="t" id="t7"></i><i class="t" id="t8"></i><i class="t" id="t9"></i><i class="t" id="t10"></i><i class="t" id="t11"></i><i class="t" id="t12"></i><i class="t" id="t13"></i><i class="t" id="t14"></i><i class="t" id="t15"></i><i class="t" id="t16"></i><i class="t" id="t17"></i><i class="t" id="t18"></i><i class="t" id="t19"></i><i class="t" id="t20"></i><i class="t" id="t21"></i><i class="t" id="t22"></i><i class="t" id="t23"></i><i class="t" id="t24"></i></div>
+        </div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="3.6" data-duration="3.0" data-track-index="2">
+        <div id="s2-bg" class="bg" style="background:var(--ink)"></div>
+        <div class="safe">
+          <div id="s2-h" class="qh">Od którego procesu zacząć?</div>
+          <div class="ql">
+            <div id="q1" class="qq"><b>✓</b>Powtarza się co&nbsp;tydzień?</div>
+            <div id="q2" class="qq"><b>✓</b>Wiadomo, kiedy się kończy?</div>
+            <div id="q3" class="qq"><b>✓</b>Łatwo cofnąć pomyłkę?</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s3" class="scene clip end" data-start="6.6" data-duration="2.2" data-track-index="3">
+        <div id="s3-bg" class="bg" style="background:var(--lime)"></div>
+        <div class="safe">
+          <div id="s3-label" class="label">AUTOMATYZACJA PROCESÓW</div>
+          <h1><span class="w">Im</span> <span class="w">więcej</span> <span class="w">„tak”,</span> <span class="w">tym</span> <span class="w">lepiej.</span></h1>
+          <div id="s3-foot" class="foot"><span class="word">Workshift</span><span class="pill">Wszystkie 5 pytań na workshift.pl/blog</span></div>
+        </div>
+        <div id="loop" class="bg" data-layout-allow-overflow style="background:var(--sage)"></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const c = { v: 25 }, n = document.getElementById('n');
+      // 25 godzin stoi od klatki 0 (okladka); 20 kafelkow przechodzi na lime, licznik schodzi do 5.
+      tl.fromTo(c, { v: 25 }, { v: 5, duration: 1.1, ease: 'none', onUpdate: () => { n.textContent = String(Math.round(c.v)); } }, 1.0);
+      for (let i = 0; i < 20; i++) {
+        tl.fromTo('#t' + (24 - i), { backgroundColor: '#000000', scale: 1 }, { backgroundColor: '#9CE069', scale: 0.86, duration: 0.16, ease: 'power2.out' }, 1.0 + i * 0.055);
+      }
+      tl.fromTo('#ca', { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 1.5);
+      tl.fromTo('#cb', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 1.72);
+
+      tl.fromTo('#s2-bg', { yPercent: 100 }, { yPercent: 0, duration: 0.26, ease: 'power3.out' }, 3.6);
+      tl.fromTo('#s2-h', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 3.72);
+      ['#q1', '#q2', '#q3'].forEach((q, i) => {
+        const t = 4.25 + i * 0.5;
+        tl.fromTo(q, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.22, ease: 'power3.out' }, t);
+        tl.fromTo(q + ' b', { scale: 0 }, { scale: 1, duration: 0.2, ease: 'back.out(2.5)' }, t + 0.28);
+      });
+
+      tl.fromTo('#s3-bg', { yPercent: 100 }, { yPercent: 0, duration: 0.26, ease: 'power3.out' }, 6.60);
+      tl.fromTo('#s3-label', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.75);
+      tl.fromTo('#s3 h1 .w', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out', stagger: 0.06 }, 6.72);
+      tl.fromTo('#s3-foot', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, 7.00);
+      tl.fromTo('#loop', { yPercent: 101 }, { yPercent: 0, duration: 0.2, ease: 'power3.in' }, 8.57);
+      window.__timelines['automat-{{FMT}}'] = tl;
+    </script>
+  </body>
+</html>

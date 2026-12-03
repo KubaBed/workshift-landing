@@ -1,0 +1,10 @@
+{
+  "name": "seo-2026-12-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "python3 build.py && for p in agent-reel agent-square automat-reel automat-square; do npx --yes hyperframes@0.7.77 check $p; done",
+    "render": "python3 build.py && for p in agent-reel agent-square automat-reel automat-square; do npx --yes hyperframes@0.7.77 render $p -o renders/$p.mp4; done"
+  }
+}
