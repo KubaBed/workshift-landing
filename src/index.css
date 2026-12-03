@@ -303,6 +303,34 @@ html.lenis body {
   @apply underline underline-offset-4 decoration-black/30 transition-colors hover:decoration-black;
 }
 
+.prose-workshift .table-scroll {
+  @apply my-8 overflow-x-auto;
+}
+.prose-workshift table {
+  @apply w-full border-collapse text-sm leading-normal;
+}
+.prose-workshift th {
+  @apply text-left font-mono text-xs font-normal text-muted-dark border-b border-black pb-2 pr-4 align-bottom;
+}
+.prose-workshift td {
+  @apply border-b border-black/15 py-3 pr-4 align-top;
+}
+/* Pogrubiony opis wiersza nie może się ściskać na telefonie: liczby przewijają się w bok. */
+.prose-workshift td:first-child:has(> strong) {
+  min-width: 12rem;
+}
+.prose-workshift th:last-child,
+.prose-workshift td:last-child {
+  @apply pr-0;
+}
+.prose-workshift th.num,
+.prose-workshift td.num {
+  @apply text-right whitespace-nowrap;
+}
+.prose-workshift td.num {
+  @apply font-mono;
+}
+
 /* Performance Utilities */
 .will-change-transform {
   will-change: transform;
