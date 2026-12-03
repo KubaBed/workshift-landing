@@ -312,24 +312,51 @@ export const SERVICES = [
         expandedTitle: 'Pokazujemy Twojemu zespołowi, jak używać AI w codziennej pracy.',
         expandedDescription: 'Prowadzimy warsztaty, na których Twój zespół pracuje na własnych danych i w swoich narzędziach. Po warsztacie uczestnicy wiedzą, jak pisać prompty, jak zautomatyzować powtarzalne zadania i jak włączyć AI do codziennej pracy.',
         heroMetric: { value: '2-3x', label: 'wzrost produktywności pracownika w wybranych procesach, które automatyzujemy - raportowany przez naszych klientów' },
-        metaTitle: 'Szkolenia AI dla firm - praktyczne warsztaty | Workshift',
-        metaDescription: 'Warsztaty AI na Twoich danych i narzędziach. ChatGPT, Claude, automatyzacje. 2-3x wzrost produktywności zespołu.',
+        metaTitle: 'Szkolenia i warsztaty AI dla firm | Workshift',
+        metaDescription: 'Warsztaty AI dla firm, na których zespół ćwiczy na własnych zadaniach. ChatGPT, Copilot, Claude lub Gemini. W Twoim biurze lub online.',
 
         // Treść artykułowa (etap 4 SEO, fraza: szkolenia ai dla firm). Kąt: warsztat
         // pod procesy firmy, nie katalog kursów - SERP zajmują instytucje (PARP, EY).
         // Bez liczb-wyników i bez cen (decyzje z 06.10.2026).
         seoSections: [
             {
-                heading: 'Szkolenia AI dla firm prowadzone na Twoich procesach',
+                heading: 'Szkolenia AI dla firm prowadzone na zadaniach Twojego zespołu',
                 eyebrow: 'Szkolenia AI',
                 paragraphs: [
-                    'Szkolenie AI dla firmy ma sens wtedy, gdy zespół wychodzi z niego z narzędziem do własnej pracy. Dlatego program układamy pod konkretny dział i jego zadania: księgowość ćwiczy na fakturach i zestawieniach, sprzedaż na mailach do klientów, zarząd na raportach i notatkach ze spotkań.',
+                    'Szkolenie ma sens, jeżeli po nim zespół korzysta z AI w swojej pracy. Dlatego program układamy pod konkretny dział.',
                     'Przed szkoleniem rozmawiamy z osobą, która je zamawia, i zbieramy zadania, które zespół wykonuje co tydzień. Na warsztacie pracujemy właśnie na nich, w narzędziach, z których firma już korzysta.',
                 ],
             },
             {
-                heading: 'Czego uczy warsztat',
-                eyebrow: 'Program',
+                heading: 'Warsztaty AI dla firm: przykłady ćwiczeń według działu',
+                eyebrow: 'Działy',
+                paragraphs: ['Ćwiczenia dobieramy do zadań Twojego zespołu.'],
+                items: [
+                    {
+                        icon: 'invoice',
+                        title: 'Księgowość i administracja',
+                        desc: 'Uczestnicy z pomocą AI wyciągają dane z faktur do arkusza i opisują różnice między zestawieniami.',
+                    },
+                    {
+                        icon: 'clock',
+                        title: 'Marketing i sprzedaż',
+                        desc: 'AI przygotowuje szkic maila lub oferty z notatek po rozmowie, a uczestnik poprawia go samodzielnie.',
+                    },
+                    {
+                        icon: 'inbox',
+                        title: 'Obsługa klienta',
+                        desc: 'Zespół uczy się przygotowywać z AI szkice odpowiedzi na powtarzalne pytania. Ćwiczy też porządkowanie zgłoszeń według tematu.',
+                    },
+                    {
+                        icon: 'report',
+                        title: 'Kadra zarządzająca',
+                        desc: 'Uczestnicy streszczają z AI długie raporty i pytają o dane w arkuszu.',
+                    },
+                ],
+            },
+            {
+                heading: 'Program warsztatu AI',
+                eyebrow: 'Czego uczymy',
                 items: [
                     {
                         icon: 'inbox',
@@ -339,7 +366,7 @@ export const SERVICES = [
                     {
                         icon: 'invoice',
                         title: 'Praca z dokumentami i danymi',
-                        desc: 'Streszczanie dokumentów, porównywanie wersji umów, wyciąganie danych z załączników i analiza arkuszy w ChatGPT, Claude lub Copilocie.',
+                        desc: 'Uczestnicy porównują wersje umów i analizują arkusze w ChatGPT, Copilocie, Claude lub Gemini.',
                     },
                     {
                         icon: 'sync',
@@ -354,7 +381,7 @@ export const SERVICES = [
                 ],
             },
             {
-                heading: 'Formaty szkolenia',
+                heading: 'Szkolenie AI online lub stacjonarne i konsultacje 1:1',
                 eyebrow: 'Jak pracujemy',
                 paragraphs: [
                     'Warsztat stacjonarny trwa jeden dzień i odbywa się w Twoim biurze. Wersja online to dwa trzygodzinne spotkania w ciągu tygodnia, z czasem na przećwiczenie materiału między nimi. Dla kadry zarządzającej prowadzimy konsultacje 1:1, na których omawiamy, gdzie AI może zmienić pracę firmy.',
@@ -370,23 +397,36 @@ export const SERVICES = [
             },
         ],
 
+        relatedLinks: [
+            { href: '/prompty', label: 'Generator i baza promptów' },
+            { href: '/blog/ktore-ai-kupic-dla-firmy-copilot-chatgpt-claude-gemini', label: 'Które AI kupić dla firmy' },
+        ],
+
         faqHeading: 'Pytania o szkolenia AI',
         faq: [
             {
                 q: 'Dla kogo jest szkolenie AI?',
-                a: 'Dla zespołów, które pracują na dokumentach, mailach i arkuszach: księgowości, administracji, sprzedaży, obsługi klienta i kadry zarządzającej. Uczestnicy nie muszą znać AI ani programować.',
+                a: 'Dla zespołów, które pracują na dokumentach, mailach i arkuszach: księgowości, administracji, marketingu, sprzedaży, obsługi klienta i kadry zarządzającej. Uczestnicy nie muszą znać AI ani programować.',
             },
             {
                 q: 'Ile osób może wziąć udział w szkoleniu?',
                 a: 'Warsztat prowadzimy w małych grupach, zwykle do 12 osób, żeby każdy przećwiczył własne zadania. Większy zespół dzielimy na kilka grup.',
             },
             {
-                q: 'Na jakich narzędziach AI pracujemy?',
-                a: 'Na tych, które firma już ma albo planuje wdrożyć: ChatGPT, Claude, Microsoft Copilot lub Gemini. Jeśli firma nie ma jeszcze kont firmowych, ustalamy to przed szkoleniem.',
+                q: 'Czy prowadzicie szkolenia z ChatGPT, Microsoft Copilot i Gemini?',
+                a: 'Tak, a także z Claude. Pracujemy na narzędziach, które firma już ma lub planuje wdrożyć. Jeżeli firma nie ma jeszcze kont firmowych, przed szkoleniem ustalamy, które założyć.',
+            },
+            {
+                q: 'Czym różni się warsztat AI od szkolenia?',
+                a: 'Używamy obu słów zamiennie. Uczestnicy ćwiczą na własnych zadaniach, a teorii jest tyle, ile potrzeba do ich zrobienia.',
+            },
+            {
+                q: 'Gdzie prowadzicie warsztaty AI?',
+                a: 'W Twoim biurze lub online. Jesteśmy z Poznania i pracujemy z firmami z całej Polski.',
             },
             {
                 q: 'Czy dane firmy są bezpieczne podczas szkolenia?',
-                a: 'Ćwiczymy na materiałach, które wskaże firma. Jeśli zawierają dane osobowe, przed szkoleniem podpisujemy umowę powierzenia. Na warsztacie pokazujemy też, jakich informacji nie wklejać do narzędzi AI.',
+                a: 'Ćwiczymy na materiałach, które wskaże firma. Jeżeli zawierają dane osobowe, przed szkoleniem podpisujemy umowę powierzenia. Na warsztacie pokazujemy też, jakich informacji nie wklejać do narzędzi AI.',
             },
             {
                 q: 'Ile kosztuje szkolenie AI dla firmy?',
@@ -400,7 +440,7 @@ export const SERVICES = [
                 colSpan: 'lg:col-span-4',
                 label: 'Formaty',
                 items: [
-                    'Warsztat onsite (1 dzień, u Ciebie w biurze)',
+                    'Warsztat stacjonarny (1 dzień, u Ciebie w biurze)',
                     'Warsztat online (2x po 3h, rozłożone na tydzień)',
                     'Konsultacja 1:1 dla kadry zarządzającej',
                     'Materiały po szkoleniu i 30 dni wsparcia'
@@ -411,7 +451,7 @@ export const SERVICES = [
                 colSpan: 'lg:col-span-4',
                 label: 'Tematy',
                 items: [
-                    'ChatGPT / Claude w codziennej pracy',
+                    'ChatGPT, Copilot, Claude lub Gemini w codziennej pracy',
                     'Prompt engineering dla Twojej branży',
                     'AI w mailu, raportach, analizie danych',
                     'Budowanie prostych automatyzacji (bez kodu)'
