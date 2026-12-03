@@ -62,6 +62,7 @@ export default function ServicePage() {
                         related={[
                             { href: '/audyt-ai', label: 'Mikro-audyt AI (4 minuty)' },
                             { href: '/kalkulator', label: 'Kalkulator strat czasowych' },
+                            ...(service.relatedLinks ?? []),
                         ]}
                     />
                     <ServiceFaq faq={service.faq} heading={service.faqHeading} />
