@@ -448,7 +448,7 @@ export default function ShowcasePage() {
         >
           <div className="rounded-lg border border-black/10 bg-white px-6 py-2">
             <ServiceArticle
-              sections={getServiceById('automatyzacja')?.seoSections?.slice(0, 2)}
+              sections={getServiceById('automatyzacja')?.seoSections?.filter((s, i) => i < 2 || s.prices)}
               related={[
                 { href: '/audyt-ai', label: 'Mikro-audyt AI (4 minuty)' },
                 { href: '/kalkulator', label: 'Kalkulator strat czasowych' },

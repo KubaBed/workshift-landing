@@ -130,6 +130,27 @@ function StatsPanel({ stats }) {
     );
 }
 
+/** Cennik usługi: nazwa i cena w wierszu, opis pod spodem. Kwoty w mono, słowa w Inter. */
+function PricesPanel({ prices, note }) {
+    return (
+        <>
+            <dl className="mt-8 rounded-[10px] border border-black/5 bg-sage divide-y divide-black/10">
+                {prices.map((item) => (
+                    <div key={item.title} className="grid gap-x-8 gap-y-1 p-6 md:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline">
+                        <dt className="text-lg text-black font-medium leading-snug">{item.title}</dt>
+                        <dd className="text-black md:text-right">
+                            <span className={item.unit ? 'font-mono text-xl tracking-tight' : 'text-lg'}>{item.price}</span>
+                            {item.unit && <span className="text-sm text-muted-dark ml-1.5">{item.unit}</span>}
+                        </dd>
+                        <dd className="text-[15px] text-muted-dark leading-relaxed mt-2 md:col-span-2 max-w-[56ch]">{item.desc}</dd>
+                    </div>
+                ))}
+            </dl>
+            {note && <p className="mt-6 text-[15px] text-muted-dark leading-relaxed">{note}</p>}
+        </>
+    );
+}
+
 function SectionBody({ section }) {
     const body = <SectionText section={section} />;
     if (!section.figure) return body;
@@ -174,6 +195,7 @@ function SectionText({ section }) {
                 </div>
             )}
             {section.stats && <StatsPanel stats={section.stats} />}
+            {section.prices && <PricesPanel prices={section.prices} note={section.pricesNote} />}
         </>
     );
 }
