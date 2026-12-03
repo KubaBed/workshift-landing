@@ -259,7 +259,7 @@ function playYoutube(event) {
 
 /**
  * Minimal markdown-ish → HTML converter.
- * Handles: ## headings, ### headings, **bold**, > blockquotes, - lists, paragraphs.
+ * Handles: ## headings, ### headings, **bold**, > blockquotes, - lists, tables, paragraphs.
  * No external deps needed for simple blog content.
  */
 function renderContent(raw) {
@@ -268,8 +268,8 @@ function renderContent(raw) {
   // Typ otwartej listy ('ul' albo 'ol'), zeby zamknac ja wlasciwym tagiem.
   let inList = null;
 
-  for (const line of lines) {
-    const trimmed = line.trim();
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
 
     // Empty line - close list if open, add spacing
     if (!trimmed) {
@@ -286,6 +286,17 @@ function renderContent(raw) {
     if (trimmed.startsWith('## ')) {
       if (inList) { html += `</${inList}>`; inList = null; }
       html += `<h3>${inline(trimmed.slice(3))}</h3>`;
+      continue;
+    }
+
+    // Tabela: wiersz nagłówka i pod nim |---|---:|. Prawdziwy HTML, bo tabeli na obrazku
+    // nie odczyta ani czytnik ekranu, ani model AI cytujący wpis.
+    if (trimmed.startsWith('|') && TABLE_SEPARATOR.test(lines[i + 1]?.trim() ?? '')) {
+      if (inList) { html += `</${inList}>`; inList = null; }
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++].trim());
+      i--;
+      html += renderTable(rows);
       continue;
     }
 
@@ -343,6 +354,21 @@ function renderContent(raw) {
 
   if (inList) html += `</${inList}>`;
   return html;
+}
+
+const TABLE_SEPARATOR = /^\|(\s*:?-+:?\s*\|)+$/;
+
+/** Wiersze tabeli markdown -> HTML. Kolumna z `---:` w separatorze to liczby: do prawej. */
+function renderTable(rows) {
+  const cells = (row) => row.replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
+  const [head, separator, ...body] = rows.map(cells);
+  const cls = separator.map((cell) => (cell.endsWith(':') ? ' class="num"' : ''));
+  const headHtml = head.map((cell, col) => `<th scope="col"${cls[col]}>${inline(cell)}</th>`).join('');
+  const bodyHtml = body
+    .map((row) => `<tr>${row.map((cell, col) => `<td${cls[col]}>${inline(cell)}</td>`).join('')}</tr>`)
+    .join('');
+  // tabindex: na wąskim ekranie tabela przewija się w bok, także z klawiatury.
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`;
 }
 
 /** Inline formatting: [text](url), **bold**, *italic*, `code` */

@@ -81,6 +81,7 @@ function plainText(markdown, maxChars = 2200) {
     .replace(/\[(?:image|youtube):[^\]]*\]/g, ' ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^\s*\|[\s:|-]+\|\s*$/gm, ' ')
     .replace(/[`*_>#|]/g, '')
     .replace(/^\s*-\s+/gm, '')
     .replace(/\s+/g, ' ')
