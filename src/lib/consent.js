@@ -28,10 +28,10 @@ export const CONSENT_VERSION = 4;
 
 const GA4_ID = 'G-B6VJVVFPLR';
 // Google Ads: identyfikator tagu (AW-...) i etykiety działań konwersji z konta
-// (Cele > Konwersje > konfiguracja tagu). Puste = loader i konwersje no-opują.
-const GOOGLE_ADS_ID = '';
+// (Cele > Konwersje > konfiguracja tagu). Pusta etykieta = zdarzenie nie jest konwersją.
+const GOOGLE_ADS_ID = 'AW-18613130740';
 const GOOGLE_ADS_CONVERSIONS = {
-    contact_form_submit: '',
+    contact_form_submit: '-Pv3CKuDh8UdEPSrt6tF', // działanie „submit_lead_form” (formularz kontaktowy)
     calendar_open: '',
     audit_complete: '',
 };
