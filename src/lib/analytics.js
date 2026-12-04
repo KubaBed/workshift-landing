@@ -14,6 +14,7 @@
  */
 
 import { track as vercelTrack } from '@vercel/analytics';
+import { trackGoogle } from './consent';
 
 export const EVENTS = {
     CONTACT_FORM_SUBMIT: 'contact_form_submit',
@@ -94,4 +95,7 @@ export function track(name, props = {}) {
         // eslint-disable-next-line no-console
         console.warn('[analytics] posthog capture failed:', err);
     }
+
+    // Trzeci sink: Google (GA4 + konwersje Google Ads). Bramki zgody są w trackGoogle.
+    trackGoogle(name);
 }

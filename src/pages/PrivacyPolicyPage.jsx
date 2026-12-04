@@ -42,7 +42,7 @@ const PrivacyPolicyPage = () => {
               Polityka Prywatności i Polityka Cookies
             </h1>
             <p className="text-black/60 text-lg italic">
-              Ostatnia aktualizacja: Czerwiec 2026
+              Ostatnia aktualizacja: grudzień 2026
             </p>
           </header>
 
@@ -145,9 +145,9 @@ const PrivacyPolicyPage = () => {
               <li><strong>Niezbędne</strong> - zapewnienie prawidłowego działania Strony (Vercel).</li>
               <li><strong>Statystyki</strong> - anonimowa analiza ruchu i zachowań Użytkowników na Stronie przy użyciu narzędzi: Vercel Analytics, Google Analytics 4 (Google LLC, USA), PostHog (PostHog Inc., USA). Narzędzia te pomagają zrozumieć, w jaki sposób Użytkownicy korzystają ze Strony, co pozwala nam ją ulepszać.</li>
               <li><strong>Nagrania sesji</strong> - anonimowe nagrania interakcji Użytkowników ze Stroną (heatmapy, odtworzenia sesji) przy użyciu narzędzi: Microsoft Clarity (Microsoft Corp., USA), PostHog (PostHog Inc., USA).</li>
-              <li><strong>Marketing</strong> - pomiar skuteczności i optymalizacja reklam oraz remarketing przy użyciu narzędzia: Meta Pixel (Meta Platforms Ireland Ltd., dane przekazywane do Meta Platforms Inc., USA). Narzędzie ładuje się wyłącznie po wyrażeniu przez Użytkownika zgody na cele marketingowe. W ramach zaawansowanego dopasowywania wybrane dane kontaktowe (np. adres e-mail, numer telefonu) mogą być przekazywane do Meta w postaci zaszyfrowanej (zahaszowanej), wyłącznie w celu dopasowania konwersji - Meta nie otrzymuje ich w formie jawnej.</li>
+              <li><strong>Marketing</strong> - pomiar skuteczności i optymalizacja reklam oraz remarketing przy użyciu narzędzi: Meta Pixel (Meta Platforms Ireland Ltd., dane przekazywane do Meta Platforms Inc., USA) oraz Google Ads (Google Ireland Ltd., dane przekazywane do Google LLC, USA). Narzędzia ładują się wyłącznie po wyrażeniu przez Użytkownika zgody na cele marketingowe. W ramach funkcji zaawansowanego dopasowywania narzędzia Meta Pixel wybrane dane kontaktowe (np. adres e-mail, numer telefonu) mogą być przekazywane do Meta w postaci zaszyfrowanej (zahaszowanej), wyłącznie w celu dopasowania konwersji - Meta nie otrzymuje ich w formie jawnej.</li>
             </ul>
-            <p>Wszystkie wyżej wymienione narzędzia (poza Vercel Analytics, które działa bez plików cookies) są ładowane dopiero po wyrażeniu przez Użytkownika dobrowolnej zgody za pomocą bannera cookie. Użytkownik może w każdej chwili zmienić swoje preferencje klikając w link „Ustawienia cookies" w stopce Strony.</p>
+            <p>Wszystkie wyżej wymienione narzędzia (poza Vercel Analytics, które działa bez plików cookies) są ładowane dopiero po wyrażeniu przez Użytkownika dobrowolnej zgody za pomocą bannera cookie. Użytkownik może w każdej chwili zmienić swoje preferencje, klikając w link „Ustawienia cookies" w stopce Strony.</p>
 
             <h4>CZY UŻYTKOWNIK MOŻE ZARZĄDZAĆ PLIKAMI COOKIES?</h4>
             <p>Użytkownik może w każdej chwili samodzielnie zarządzać plikami cookies poprzez ustawienia swojej przeglądarki internetowej. Wyłączenie obsługi cookies może utrudnić lub uniemożliwić korzystanie ze Strony.</p>
@@ -156,7 +156,7 @@ const PrivacyPolicyPage = () => {
             <p>Niniejsza Polityka Prywatności i Polityka Cookies obowiązuje od dnia jej publikacji na stronie <a href="https://workshift.pl/">https://workshift.pl/</a>.</p>
             <p>W sprawach nieuregulowanych niniejszą Polityką stosuje się odpowiednie przepisy prawa polskiego, w szczególności RODO.</p>
             <p className="mt-12 text-black/40 text-sm">
-              Data ostatniej aktualizacji: maj 2026
+              Data ostatniej aktualizacji: grudzień 2026
             </p>
           </article>
         </motion.div>
