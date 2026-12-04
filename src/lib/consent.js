@@ -10,6 +10,7 @@
  *
  * Granularność: 2 kategorie poza "necessary":
  *   - analytics: GA4 + PostHog product analytics (page views, events, funnels)
+ *   - marketing: Meta Pixel + Google Ads (pomiar konwersji, remarketing)
  *   - recordings: Clarity + PostHog session replay (heatmaps, nagrania)
  *
  * API:
@@ -22,9 +23,25 @@
 const STORAGE_KEY = 'workshift_consent';
 // v3: dodano kategorię "marketing" (Meta Pixel). Bump wymusza re-zgodę u wszystkich
 // userów - prawnie wymagane przy dodaniu nowego celu (reklama/remarketing).
-export const CONSENT_VERSION = 3;
+// v4: w kategorii "marketing" doszedł nowy odbiorca danych (Google Ads).
+export const CONSENT_VERSION = 4;
 
 const GA4_ID = 'G-B6VJVVFPLR';
+// Google Ads: identyfikator tagu (AW-...) i etykiety działań konwersji z konta
+// (Cele > Konwersje > konfiguracja tagu). Puste = loader i konwersje no-opują.
+const GOOGLE_ADS_ID = '';
+const GOOGLE_ADS_CONVERSIONS = {
+    contact_form_submit: '',
+    calendar_open: '',
+    audit_complete: '',
+};
+// Zdarzenia przekazywane do GA4 (po zgodzie "analytics"). Kluczowe zdarzenia GA4
+// można zaimportować do Google Ads jako konwersje bez dodatkowego kodu.
+const GA4_EVENTS = {
+    contact_form_submit: 'generate_lead',
+    calendar_open: 'calendar_open',
+    audit_complete: 'audit_complete',
+};
 const CLARITY_ID = 'wifxjjszyz';
 const POSTHOG_KEY = 'phc_yhszHMhh3GTgz6bnNTdDmmMtScC4oduLw7BoasWYafKL';
 const POSTHOG_HOST = 'https://eu.i.posthog.com';
@@ -67,11 +84,13 @@ export function setConsent({ analytics = false, recordings = false, marketing = 
         // Private mode / quota exceeded - nadal stosuj ustawienia w session.
     }
 
+    updateGoogleConsent({ analytics, marketing });
     if (analytics) loadGA4();
     if (recordings) loadClarity();
     // PostHog: analityka przy dowolnej zgodzie, nagrania sesji tylko przy zgodzie "recordings"
     if (analytics || recordings) loadPostHog({ recordings });
     if (marketing) loadMetaPixel();
+    if (marketing) loadGoogleAds();
     // Note: nie odładowujemy skryptów po withdrawal - wymagałoby reload.
     // Banner pokazuje to userowi i sugeruje refresh.
 
@@ -97,22 +116,80 @@ function loadOnce(id, injector) {
     injector(id);
 }
 
-function loadGA4() {
-    loadOnce('ga4-loader', (id) => {
-        // gtag.js loader
+// Consent Mode v2. Tag Google ładujemy dopiero po zgodzie (block-by-default), a stan
+// zgody przekazujemy mu wprost: "analytics" steruje analytics_storage, "marketing"
+// steruje ad_storage, ad_user_data i ad_personalization. Domyślnie wszystko denied.
+function ensureGtag() {
+    if (typeof window.gtag === 'function') return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+    });
+}
+
+function updateGoogleConsent({ analytics = false, marketing = false } = {}) {
+    ensureGtag();
+    const ads = marketing ? 'granted' : 'denied';
+    window.gtag('consent', 'update', {
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+        analytics_storage: analytics ? 'granted' : 'denied',
+    });
+}
+
+// Jeden skrypt gtag.js obsługuje GA4 i Google Ads; kolejne identyfikatory dochodzą przez config.
+function loadGtagScript(tagId) {
+    loadOnce('gtag-loader', (id) => {
         const s = document.createElement('script');
         s.id = id;
         s.async = true;
-        s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
         document.head.appendChild(s);
-
-        // Inline init
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { window.dataLayer.push(arguments); }
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', GA4_ID, { anonymize_ip: true });
+        window.gtag('js', new Date());
     });
+}
+
+const gtagConfigured = new Set();
+function configureGtag(tagId, params) {
+    if (gtagConfigured.has(tagId)) return;
+    gtagConfigured.add(tagId);
+    ensureGtag();
+    loadGtagScript(tagId);
+    window.gtag('config', tagId, params);
+}
+
+function loadGA4() {
+    configureGtag(GA4_ID, { anonymize_ip: true });
+}
+
+function loadGoogleAds() {
+    if (!GOOGLE_ADS_ID) return; // brak ID → no-op (infra gotowa, czeka na konto)
+    configureGtag(GOOGLE_ADS_ID);
+}
+
+/**
+ * Przekaż zdarzenie do Google: GA4 przy zgodzie "analytics", konwersję Google Ads
+ * przy zgodzie "marketing". Bez zgody albo bez identyfikatorów = cichy no-op.
+ * Wołane z track() w analytics.js, więc nazwy to stałe EVENTS.
+ */
+export function trackGoogle(name) {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    try {
+        if (GA4_EVENTS[name] && hasConsent('analytics')) {
+            window.gtag('event', GA4_EVENTS[name], { send_to: GA4_ID });
+        }
+        const label = GOOGLE_ADS_CONVERSIONS[name];
+        if (GOOGLE_ADS_ID && label && hasConsent('marketing')) {
+            window.gtag('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${label}` });
+        }
+    } catch {
+        // Ad blocker / network → nie blokuj user flow.
+    }
 }
 
 function loadClarity() {
@@ -206,10 +283,12 @@ export function bootstrapConsent() {
     // Skrypty z poprzedniej zgody (PostHog to ok. 64 KB gzip) nie konkurują z pierwszym
     // malowaniem strony o łącze i procesor: startują po zdarzeniu load, w wolnej chwili.
     afterLoad(() => {
+        updateGoogleConsent(c);
         if (c.analytics) loadGA4();
         if (c.recordings) loadClarity();
         if (c.analytics || c.recordings) loadPostHog({ recordings: c.recordings });
         if (c.marketing) loadMetaPixel();
+        if (c.marketing) loadGoogleAds();
     });
 }
 

@@ -150,7 +150,7 @@ export function ConsentBanner() {
                                             />
                                             <ConsentToggle
                                                 label="Marketing"
-                                                desc="Meta Pixel: pomiar skuteczności reklam i remarketing."
+                                                desc="Meta Pixel + Google Ads: pomiar skuteczności reklam i remarketing."
                                                 checked={marketing}
                                                 onChange={setMarketing}
                                             />
