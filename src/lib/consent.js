@@ -160,7 +160,9 @@ function configureGtag(tagId, params) {
     gtagConfigured.add(tagId);
     ensureGtag();
     loadGtagScript(tagId);
-    window.gtag('config', tagId, params);
+    // gtag pomija config, gdy trzeci argument istnieje, ale nie jest obiektem (np. undefined).
+    if (params) window.gtag('config', tagId, params);
+    else window.gtag('config', tagId);
 }
 
 function loadGA4() {
