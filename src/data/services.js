@@ -12,7 +12,17 @@ export const SERVICES = [
 
         categoryTag: 'Nasza flagowa usługa',
         expandedTitle: 'Od diagnozy procesu do działającego workflow.',
-        expandedDescription: 'Zaczynamy od bezpłatnej 30-minutowej rozmowy diagnostycznej i mapy Twoich procesów. Wskazujemy 2-3 miejsca, gdzie automatyzacja AI da najszybszy, policzalny zwrot. Potem budujemy workflow, który wpina się w to, jak już pracujesz: dane z maili, faktur i formularzy same trafiają tam, gdzie mają być. Twój zespół pracuje w tych samych programach co dziś.',
+        expandedDescription: 'W bezpłatnej 30-minutowej rozmowie diagnostycznej wskazujemy 2-3 procesy, w których automatyzacja AI zwróci się najszybciej. Potem budujemy pierwszy workflow i testujemy go na Twoich danych. Twój zespół zostaje przy swoich programach.',
+        // Cena i dwa przyciski w pierwszym ekranie (ruch z Google Ads, 10.12.2026):
+        // reklama obiecuje ceny na stronie, a panel cen jest na samym dole.
+        heroPrice: {
+            label: 'Pilotaż, czyli pierwszy workflow:',
+            price: '4\u00A0900-9\u00A0900\u00A0zł netto.',
+            note: 'Dokładną kwotę podajemy po rozmowie diagnostycznej.',
+            ctaLabel: 'Umów bezpłatną rozmowę',
+            pricesLabel: 'Zobacz wszystkie ceny',
+            pricesAnchor: 'ceny',
+        },
         heroMetric: { value: '10h+', label: 'oszczędności na pracowniku tygodniowo - średnia z naszych wdrożeń', subtext: 'Przy zespole 5-osobowym to 200h+ miesięcznie.' },
         metaTitle: 'Automatyzacja AI dla firm - audyt i wdrożenie | Workshift',
         metaDescription: 'Automatyzacja AI w praktyce: bezpłatna rozmowa diagnostyczna, wdrożenie w 1-2 tygodnie i 10h+ oszczędności tygodniowo na pracownika. Zobacz, od czego zacząć.',
@@ -179,6 +189,7 @@ export const SERVICES = [
             },
             {
                 heading: 'Ile kosztuje automatyzacja AI',
+                anchor: 'ceny',
                 eyebrow: 'Ceny',
                 paragraphs: [
                     'Zaczynamy od jednego procesu. Cenę każdego kroku znasz z\u00A0góry, a\u00A0o\u00A0następnym decydujesz, gdy pierwszy workflow działa na Twoich danych.',

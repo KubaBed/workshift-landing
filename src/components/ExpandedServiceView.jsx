@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Zap } from 'lucide-react';
 import { GlareCard } from './ui/GlareCard';
 import { IntegrationsMarquee, IntegrationLogo } from './ui/IntegrationsMarquee';
 import { AnimatedProcessIcon } from './ui/AnimatedProcessIcon';
+import { track, EVENTS } from '../lib/analytics';
 
 /**
  * Rozwinięty widok usługi: górna część strony /uslugi/:id (nagłówek, metryka, karty).
@@ -255,6 +256,38 @@ function ExtendedInnerCard({ card, index }) {
     );
 }
 
+/** Cena pilotażu i dwa przyciski w pierwszym ekranie usługi (ruch z reklam ląduje tutaj). */
+function HeroPrice({ serviceId, heroPrice }) {
+    const onCta = (target) => track(EVENTS.SERVICE_HERO_CTA, { service: serviceId, target });
+
+    return (
+        <div className="mt-6">
+            <p className="text-[15px] md:text-base text-black leading-relaxed max-w-2xl">
+                {heroPrice.label}{' '}
+                <span className="font-mono tracking-tight whitespace-nowrap">{heroPrice.price}</span>{' '}
+                <span className="text-muted-dark">{heroPrice.note}</span>
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <Link
+                    to="/#kontakt"
+                    onClick={() => onCta('kontakt')}
+                    className="inline-flex items-center justify-center gap-2 bg-lime text-black px-6 py-3.5 rounded-[10px] font-medium text-sm hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.96]"
+                >
+                    {heroPrice.ctaLabel}
+                    <ArrowRight size={16} />
+                </Link>
+                <Link
+                    to={`#${heroPrice.pricesAnchor}`}
+                    onClick={() => onCta('ceny')}
+                    className="inline-flex items-center justify-center gap-2 bg-white border border-black/10 text-black px-6 py-3.5 rounded-[10px] font-medium text-sm hover:border-lime/40 hover:bg-lime/10 transition-all duration-200 active:scale-[0.96]"
+                >
+                    {heroPrice.pricesLabel}
+                </Link>
+            </div>
+        </div>
+    );
+}
+
 export function ExpandedServiceView({ service, onClose }) {
     const metricRef = useRef(null);
 
@@ -308,6 +341,7 @@ export function ExpandedServiceView({ service, onClose }) {
                             <p className="text-lg md:text-[19px] text-muted-dark leading-[1.6] max-w-2xl text-balance">
                                 {service.expandedDescription}
                             </p>
+                            {service.heroPrice && <HeroPrice serviceId={service.id} heroPrice={service.heroPrice} />}
                         </div>
 
                         <div className="lg:col-span-5 flex items-center justify-start lg:justify-end">
