@@ -206,7 +206,7 @@ export function ServiceArticle({ sections, related }) {
     return (
         <article className="max-w-3xl mx-auto mt-14 md:mt-20">
             {sections.map((section) => (
-                <section key={section.heading} className="mb-16 md:mb-24">
+                <section key={section.heading} id={section.anchor} className="mb-16 md:mb-24 scroll-mt-28">
                     <FadeUp duration={0.6}>
                         {section.eyebrow && <Eyebrow>{section.eyebrow}</Eyebrow>}
                         <h2 className="text-2xl md:text-[32px] font-display tracking-tight text-black mb-6 text-balance">

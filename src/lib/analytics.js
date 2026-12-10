@@ -22,6 +22,7 @@ export const EVENTS = {
     WHATSAPP_CLICK: 'whatsapp_click',
     CALENDAR_OPEN: 'calendar_open',
     SERVICE_CARD_CLICK: 'service_card_click',
+    SERVICE_HERO_CTA: 'service_hero_cta',
     BLOG_READ_COMPLETE: 'blog_read_complete',
     CALCULATOR_STEP: 'calculator_step',
     CALCULATOR_COMPLETE: 'calculator_complete',
